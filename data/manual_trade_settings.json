@@ -1,0 +1,17 @@
+{
+  "leverage": 10,
+  "position_percent": 90,
+  "stop_loss": {
+    "enabled": true,
+    "percent": 5
+  },
+  "take_profit": {
+    "enabled": false,
+    "percent": 0
+  },
+  "trailing_stop": {
+    "enabled": true,
+    "activation": 3,
+    "callback": 2
+  }
+}

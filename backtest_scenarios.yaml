@@ -1,0 +1,93 @@
+scenarios:
+- description: FLOKI появляется на Upbit, бот должен купить на Bybit
+  events:
+  - price: 0.00015
+    time: 0
+    type: upbit_listing
+  - price: 0.00018
+    time: 5
+    type: price_update
+  - price: 0.00022
+    time: 10
+    type: price_update
+  - price: 0.0002
+    time: 15
+    type: price_update
+  expected:
+    action: BUY
+    min_pnl: 10.0
+  name: Успешный листинг FLOKI на Upbit
+  token: FLOKI
+- description: Токен листится но сразу падает - должен сработать стоп-лосс
+  events:
+  - price: 1.0
+    time: 0
+    type: upbit_listing
+  - price: 0.95
+    time: 5
+    type: price_update
+  - price: 0.92
+    time: 10
+    type: price_update
+  - price: 0.9
+    time: 15
+    type: price_update
+  expected:
+    action: STOP_LOSS
+    max_pnl: -5.0
+  name: Листинг с быстрым дампом
+  token: TESTDUMP
+- description: Токен уже вырос на 70% на Upbit, листится на Bithumb - НЕ покупать
+  events:
+  - price: 1.0
+    time: 0
+    type: upbit_listing
+  - price: 1.7
+    time: 60
+    type: price_update
+  - price: 1.7
+    time: 120
+    type: bithumb_listing
+  expected:
+    action: BLOCK
+    reason: cross_exchange_protection
+  name: Кросс-биржевая защита
+  token: PUMPED
+- description: Токен растет до +15%, потом откатывается - трейлинг фиксирует прибыль
+  events:
+  - price: 1.0
+    time: 0
+    type: upbit_listing
+  - price: 1.05
+    time: 10
+    type: price_update
+  - price: 1.1
+    time: 20
+    type: price_update
+  - price: 1.15
+    time: 30
+    type: price_update
+  - price: 1.12
+    time: 40
+    type: price_update
+  expected:
+    action: TRAILING_STOP
+    min_pnl: 8.0
+  name: Трейлинг стоп
+  token: TRAILING
+- description: Токен листится на обеих биржах с разницей 30 минут
+  events:
+  - price: 1.0
+    time: 0
+    type: upbit_listing
+  - price: 1.25
+    time: 30
+    type: price_update
+  - price: 1.3
+    time: 1800
+    type: bithumb_listing
+  expected:
+    action: BUY_ONCE
+    note: Покупка только при первом листинге
+  name: Двойной листинг (Upbit + Bithumb)
+  token: DOUBLE

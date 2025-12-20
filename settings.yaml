@@ -1,0 +1,178 @@
+advanced:
+  debug_mode: false
+  http_timeout: 5
+  max_retries: 3
+  rate_limit_cooldown: 5
+  retry_delay: 1
+api:
+  bithumb_proxy: "qlczolnm:bi3f0gw1yo5k@89.249.194.182:6581"
+  bybit_proxy: ""
+  upbit_proxy: ""
+bybit:
+  account_type: unified
+  testnet: false
+detectors:
+  cdn:
+    bithumb:
+      enabled: false
+    upbit:
+      enabled: true
+      log_interval_sec: 1
+      requests_per_sec: 4
+  fast_bithumb:
+    check_interval: 0.05
+    log_interval: 30
+  fast_list:
+    check_interval: 0.05
+    log_interval: 30
+  markets:
+    bithumb:
+      enabled: true
+      interval_sec: 0.05
+      log_interval_sec: 1
+    upbit:
+      enabled: true
+      interval_sec: 0.05
+      log_interval_sec: 1
+  news:
+    enabled: true
+    interval_sec: 30
+    sources:
+    - name: CryptoNews
+      type: rss
+      url: https://crypto.news/tag/upbit/feed/
+    - name: Messari
+      type: api
+      url: https://messari.io/api/v1/exchanges/upbit/news
+  orderbook:
+    bithumb:
+      enabled: true
+      log_interval_sec: 1
+      requests_per_sec: 3
+    upbit:
+      enabled: true
+      log_interval_sec: 1
+      requests_per_sec: 5
+  universe_mode: all_krw
+exchanges:
+  bithumb:
+    enabled: true
+    rate_limit_per_min: 300
+  bybit:
+    enabled: true
+    testnet: true
+  upbit:
+    enabled: true
+    rate_limit_per_min: 600
+execution:
+  leverage: 3
+  max_positions: 3
+  order_type: market
+  position_size_percent: 90
+  slippage_percent: 0.5
+filters:
+  categories:
+    enabled: false
+    exclude: []
+    include: []
+  listing_age:
+    enabled: false
+    max_days_on_bybit: 0
+  name_patterns:
+    enabled: false
+    exclude: []
+    include: []
+  volume:
+    enabled: false
+    max_24h_usdt: 0
+    min_24h_usdt: 0
+logging:
+  detector_log_interval: 1
+  level: DEBUG
+  log_file: point_hedge.log
+  save_to_file: true
+  trades_log_file: trades.log
+mode:
+  backtest:
+    create_examples: true
+    results_file: backtest_results.txt
+    scenarios_file: backtest_scenarios.yaml
+  current: trade
+  simulation:
+    initial_balance: 1000
+    log_file: simulation_results.txt
+    telegram_notify: true
+output:
+  candidates_file: candidates.txt
+  detailed_info: true
+  listings_file: listings.txt
+risk:
+  cross_exchange:
+    enabled: true
+    max_gain_after_first_listing_percent: 60
+    tracking_hours: 24
+  stop_loss:
+    enabled: true
+    mode: position
+    percent: -3
+  take_profit:
+    enabled: false
+    percent: 50.0
+  time_exit:
+    enabled: true
+    max_position_time: 0
+    stagnant_seconds: 300
+    stagnant_threshold_percent: 0.5
+  trailing_stop:
+    activation_percent: 3.0
+    callback_percent: 2.0
+    enabled: true
+telegram:
+  enabled: true
+  notifications:
+    cross_exchange_blocked: true
+    errors: true
+    hourly_stats: false
+    listing_detected: true
+    listings: true
+    stop_loss_triggered: true
+    trade_closed: true
+    trade_opened: true
+    trailing_stop_triggered: true
+  status_interval: 60
+tokens:
+  blacklist:
+  - USDT
+  - USDC
+  - BUSD
+  - TUSD
+  - DAI
+  - FDUSD
+  - WBTC
+  - WETH
+  - STETH
+  - BTC
+  - ETH
+  custom_leverage:
+    WIF: 3
+  custom_list:
+    POPCAT:
+      leverage: 5
+    WIF:
+      leverage: 5
+  max_candidates: 0
+  priority_list:
+  - FLOKI
+  - PEPE
+  - WIF
+  - BONK
+  - MEME
+  - TURBO
+  - NEIRO
+  - POPCAT
+  whitelist: []
+trading:
+  leverage: 1
+  max_position_usdt: 100.0
+websocket:
+  enabled: true

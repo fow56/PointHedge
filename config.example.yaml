@@ -1,0 +1,60 @@
+# Point Hedge Sniper - Пример конфигурации
+# Скопируйте в config.yaml и заполните своими данными
+
+# API Bybit
+bybit:
+  api_key: "YOUR_BYBIT_API_KEY"
+  api_secret: "YOUR_BYBIT_API_SECRET"
+  testnet: true  # Начните с тестнета!
+
+# Настройки исполнения
+execution:
+  prefer_futures: true  # Фьючерсы дают плечо
+  default_leverage: 3   # Умеренное плечо
+  position_size_usdt: 100  # Размер позиции в USDT
+
+# Детекторы листинга
+detectors:
+  orderbook:
+    enabled: true
+    chunk_size: 5
+    interval: 3.0
+    chunk_delay: 0.2
+
+  cdn:
+    enabled: true
+    chunk_size: 10
+    interval: 5.0
+    chunk_delay: 0.1
+
+  news:
+    enabled: true
+    interval_min: 5.0
+    interval_max: 7.0
+
+# Фильтры
+filters:
+  blacklist_coins:
+    - "USDT"
+    - "USDC"
+    - "BUSD"
+  min_volume_24h_usdt: 100000
+  max_candidates: 50
+
+# Риск-менеджмент
+risk:
+  panic_sell_threshold: -5.0
+  stagnant_time_seconds: 300
+  stagnant_price_threshold: 0.5
+  
+  trailing_stop:
+    activation_percent: 3.0
+    callback_rate: 2.0
+
+# Логирование
+logging:
+  level: "INFO"
+  log_to_file: true
+  log_file: "point_hedge.log"
+  log_trades: true
+  trade_log_file: "trades.log"

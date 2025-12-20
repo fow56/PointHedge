@@ -1,0 +1,15 @@
+[Unit]
+Description=Point Hedge Sniper - Crypto Listing Bot
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/pointhedge
+ExecStart=/opt/pointhedge/venv/bin/python main.py
+Restart=always
+RestartSec=10
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
